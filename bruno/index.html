@@ -39,8 +39,8 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
   animation:grain 1s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
 .glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.33;pointer-events:none;z-index:0}
-.glow.a{background:var(--pink);top:-25vmax;left:-20vmax;animation:drift 22s ease-in-out infinite alternate}
-.glow.b{background:var(--blue);bottom:-30vmax;right:-20vmax;animation:drift 26s ease-in-out infinite alternate-reverse}
+.glow.a{background:var(--blue);top:-25vmax;left:-20vmax;animation:drift 22s ease-in-out infinite alternate}
+.glow.b{background:var(--pink);bottom:-30vmax;right:-20vmax;animation:drift 26s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(12vmax,10vmax) scale(1.15)}}
 main,header,footer{position:relative;z-index:1}
 
