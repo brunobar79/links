@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beast River Records — Deep House from Brooklyn, NY</title>
+<meta name="description" content="Beast River Records — deep house record label based in Brooklyn, New York. Catalog, vinyl, artists and links.">
+<meta property="og:title" content="Beast River Records">
+<meta property="og:description" content="Deep house record label based in Brooklyn, New York.">
+<meta property="og:image" content="img/avatar.jpg">
+<meta name="theme-color" content="#ecebe5">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ecebe5; --paper-2:#e2e0d8; --ink:#0e0e0e; --ink-2:#2a2a2a; --mute:#6f6d66; --line:#0e0e0e1f;
+  --violet:#7b3cff; --lime:#c8f03c;
+  --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+svg.i{width:1.1em;height:1.1em;flex:none}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.wide{font-stretch:125%;font-variation-settings:"wdth" 125}
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.14;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ticker */
+.ticker{display:block;background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:9px 0}
+.ticker .run{display:inline-flex;animation:tick 30s linear infinite}
+.ticker span{padding:0 18px}
+.ticker b{color:var(--lime);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,44px);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+header nav{display:flex;gap:22px}
+header nav a{opacity:.65;transition:opacity .2s}
+header nav a:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;max-width:1400px;margin:0 auto;padding:clamp(28px,6vw,80px) clamp(16px,4vw,44px) clamp(30px,5vw,60px);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,70px);align-items:center}
+.hero>*{min-width:0}
+h1{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(3.1rem,9.6vw,9.4rem);line-height:.84;letter-spacing:-.035em;text-transform:uppercase}
+h1 .w{display:block;overflow:hidden}
+h1 .w span{display:inline-block;transform:translateY(105%);animation:up .95s var(--ease) forwards}
+h1 .w:nth-child(2) span{animation-delay:.1s}
+h1 .w:nth-child(3) span{animation-delay:.2s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+@keyframes up{to{transform:none}}
+.lede{margin-top:22px;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.45;max-width:30ch;color:var(--ink-2)}
+.lede b{background:linear-gradient(transparent 58%,var(--lime) 58%);font-weight:700}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.soc{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:99px;border:1.5px solid var(--ink);font-weight:600;font-size:.9rem;transition:all .25s var(--ease)}
+.soc:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.soc.p{background:var(--ink);color:var(--paper)}
+.soc.p:hover{background:var(--violet);border-color:var(--violet)}
+
+/* the record (logo as label) */
+.deck{position:relative;width:100%;max-width:520px;justify-self:center;aspect-ratio:1}
+.platter{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#1b1b1b 0 70%,#0b0b0b 71%);box-shadow:0 40px 70px -25px #0008}
+.vinyl{position:absolute;inset:3%;border-radius:50%;
+  background:repeating-radial-gradient(circle,#111 0 1.4px,#262626 1.9px,#111 2.8px);
+  animation:spin 1.8s linear infinite}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 31%,#0b0b0b 31.3% 33%,transparent 33.3% 64%,#0b0b0b 64.2% 64.8%,transparent 65%)}
+.vinyl .lbl{position:absolute;inset:32%;border-radius:50%;background:#fff url(img/avatar.jpg) center/104% no-repeat;box-shadow:0 0 0 2px #0b0b0b}
+.vinyl .lbl::after{content:"";position:absolute;left:50%;top:50%;width:6%;height:6%;transform:translate(-50%,-50%);border-radius:50%;background:#0b0b0b}
+.sheen{position:absolute;inset:3%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 25deg,transparent 0 9%,#ffffff2e 13%,transparent 19% 55%,#ffffff1c 61%,transparent 67%)}
+.tonearm{position:absolute;right:-4%;top:-2%;width:44%;height:66%;pointer-events:none;transform-origin:85% 10%;transform:rotate(-28deg);animation:arm 1.6s .5s var(--ease) forwards}
+@keyframes arm{to{transform:rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* river */
+.river{display:block;width:100%;height:56px;color:var(--ink)}
+.river path{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.75}
+.river .r1{animation:flow 9s linear infinite}
+.river .r2{animation:flow 13s linear infinite reverse;opacity:.45}
+.river .r3{animation:flow 17s linear infinite;opacity:.25}
+@keyframes flow{to{transform:translateX(-200px)}}
+
+section{max-width:1400px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(16px,4vw,44px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px);border-bottom:2px solid var(--ink);padding-bottom:14px}
+h2{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(2.2rem,6.4vw,5.4rem);line-height:.88;letter-spacing:-.03em;text-transform:uppercase}
+h2 i{font-style:normal;color:var(--violet)}
+
+/* latest */
+.latest{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.latest .cover{position:relative}
+.latest .cover img{position:relative;z-index:2;width:100%;box-shadow:0 30px 60px -25px #000a}
+.latest .cover .disc{position:absolute;z-index:1;top:3%;left:3%;width:94%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1.4px,#272727 1.9px,#111 2.8px);
+  transition:transform 1.2s var(--ease)}
+.latest .cover .disc::after{content:"";position:absolute;inset:33%;border-radius:50%;background:var(--lime)}
+.latest.in .cover .disc{transform:translateX(22%) rotate(200deg)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--lime);padding:6px 10px;border-radius:3px;font-weight:600}
+.latest h3{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(2.6rem,7vw,6rem);line-height:.86;letter-spacing:-.03em;text-transform:uppercase;margin:16px 0 6px}
+.latest .by{font-weight:700;font-size:clamp(1.1rem,2vw,1.5rem)}
+.latest p{color:var(--ink-2);line-height:1.55;margin-top:16px;max-width:46ch}
+.tl{list-style:none;margin-top:20px;border-top:1px solid var(--line)}
+.tl li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:500}
+.tl li span{font-family:var(--mono);font-size:.75rem;color:var(--mute);padding-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:700;transition:all .25s var(--ease)}
+.btn:hover{background:var(--violet);transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+
+/* catalog */
+.cat{border-top:2px solid var(--ink)}
+.row{border-bottom:1px solid var(--line)}
+.row summary{list-style:none;display:grid;grid-template-columns:96px 64px minmax(0,1fr) auto;gap:clamp(12px,2.4vw,28px);align-items:center;padding:14px 4px;cursor:pointer;transition:background .2s}
+.row summary::-webkit-details-marker{display:none}
+.row summary:hover{background:var(--paper-2)}
+.row .no{font-family:var(--mono);font-weight:600;font-size:.82rem}
+.row .th{width:64px;height:64px;object-fit:cover;box-shadow:0 6px 14px -8px #0008;transition:transform .4s var(--ease)}
+.row summary:hover .th{transform:rotate(-4deg) scale(1.05)}
+.row .tt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.row .tt b{font-weight:900;font-stretch:118%;font-variation-settings:"wdth" 118;font-size:clamp(1.15rem,2.5vw,1.9rem);text-transform:uppercase;letter-spacing:-.02em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tt small{color:var(--mute);font-weight:600;font-size:.9rem}
+.row .tags{display:flex;gap:8px;align-items:center}
+.tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:3px 7px;border-radius:3px;white-space:nowrap}
+.tag.v{background:var(--ink);color:var(--paper)}
+.chev{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:transform .35s var(--ease),background .2s}
+.row[open] .chev{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(18px,4vw,44px);padding:8px 4px 34px calc(96px + clamp(12px,2.4vw,28px))}
+.row[open] .body{animation:open .45s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+.body .big{width:100%;box-shadow:0 20px 40px -20px #000a}
+.body p{color:var(--ink-2);line-height:1.5}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:18px}
+.lk a{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--ink);border-radius:12px;font-weight:600;font-size:.92rem;transition:all .2s}
+.lk a small{margin-left:auto;font-family:var(--mono);font-size:.62rem;color:var(--mute);text-transform:uppercase}
+.lk a:hover{background:var(--ink);color:var(--paper)}
+.lk a:hover small{color:#fff9}
+.prev{margin-top:14px}
+.prev button{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:#1ed760;color:#04140a;font-weight:700}
+.prev iframe{width:100%;height:152px;border:0;border-radius:12px;display:block}
+
+/* on wax */
+.wax{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px)}
+.wx{position:relative;display:block;background:var(--ink);color:var(--paper);border-radius:18px;padding:clamp(20px,3vw,34px);overflow:hidden;min-height:clamp(300px,34vw,420px)}
+.wx .sl{position:relative;z-index:2;width:58%;box-shadow:0 30px 50px -20px #000}
+.wx .dk{position:absolute;z-index:1;top:clamp(20px,3vw,34px);left:clamp(20px,3vw,34px);width:58%;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,#0c0c0c 0 1.4px,#2a2a2a 1.9px,#0c0c0c 2.8px);transition:transform 1s var(--ease)}
+.wx .dk i{position:absolute;inset:33%;border-radius:50%;background:center/cover;animation:spin 1.8s linear infinite}
+.wx:hover .dk,.wax.in .wx .dk{transform:translateX(52%)}
+.wx .meta{position:absolute;z-index:3;left:clamp(20px,3vw,34px);right:clamp(20px,3vw,34px);bottom:clamp(20px,3vw,30px);display:flex;justify-content:space-between;align-items:end;gap:10px}
+.wx h4{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(1.5rem,3.4vw,2.8rem);line-height:.9;text-transform:uppercase;letter-spacing:-.02em}
+.wx .meta .mono{color:#fff9;display:block;margin-bottom:8px}
+.wx .go{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.wx:hover .go{transform:rotate(45deg)}
+
+/* playlist */
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,30px);align-items:center;padding:clamp(18px,3vw,28px);border:2px solid var(--ink);border-radius:18px;background:var(--paper-2)}
+.pl .eq{display:flex;gap:4px;align-items:end;height:44px}
+.pl .eq i{width:6px;background:var(--ink);animation:eq .9s ease-in-out infinite alternate}
+.pl .eq i:nth-child(2){animation-delay:-.2s}.pl .eq i:nth-child(3){animation-delay:-.5s}.pl .eq i:nth-child(4){animation-delay:-.7s}
+@keyframes eq{from{height:18%}to{height:100%}}
+.pl h3{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(1.4rem,3vw,2.4rem);text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
+.pl p{color:var(--mute);margin-top:4px}
+#plEmbed iframe{width:100%;height:380px;border:0;border-radius:14px;margin-top:16px;display:block}
+
+/* roster */
+.roster{display:flex;flex-wrap:wrap;gap:0 .45em;font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(1.3rem,5.4vw,4.6rem);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase}
+.roster a,.roster span{transition:color .2s;white-space:nowrap}
+.roster .sep{color:var(--violet)}
+.roster a:hover,.roster span:hover{color:var(--violet)}
+.roster .rmx{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.roster .rmx:hover{color:var(--ink)}
+.legend{display:flex;gap:18px;margin-top:22px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--ink)}
+.legend span.o::before{background:transparent;border:1.5px solid var(--ink)}
+
+footer{background:var(--ink);color:var(--paper);padding:clamp(60px,10vw,120px) clamp(16px,4vw,44px) calc(40px + env(safe-area-inset-bottom))}
+.fw{max-width:1400px;margin:0 auto}
+.fbig{display:flex;align-items:center;gap:clamp(16px,3vw,30px);flex-wrap:wrap}
+.fbig img{width:clamp(90px,14vw,150px);border-radius:50%;animation:spin 14s linear infinite}
+.fbig h2{color:var(--paper)}
+footer .socials .soc{border-color:var(--paper)}
+footer .socials .soc:hover{background:var(--paper);color:var(--ink)}
+footer .socials .soc.p{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:clamp(40px,7vw,80px);color:#fff8}
+.fbot a{border-bottom:1px solid #fff5}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* mobile quick bar */
+.mbar{display:none}
+@media (min-width:861px){ h1{font-size:min(6.4vw,6.4rem)} }
+@media (max-width:860px){
+  header nav{display:none}
+  .hero{grid-template-columns:1fr;padding-top:22px}
+  .deck{order:-1;max-width:300px;justify-self:start}
+  .latest{grid-template-columns:1fr}
+  .latest .cover{max-width:420px;margin-right:18%}
+  .row summary{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:12px 0}
+  .row .no{display:none}
+  .row .th{width:56px;height:56px}
+  .row .tags .tag{display:none}
+  .row .tt small::before{content:attr(data-cat) " · ";font-family:var(--mono);font-size:.72rem;color:var(--ink)}
+  .body{grid-template-columns:1fr;padding:6px 0 28px}
+  .body .big{max-width:260px}
+  .wax{grid-template-columns:1fr}
+  .wx{min-height:0;aspect-ratio:1.05}
+  .pl{grid-template-columns:auto 1fr}
+  .pl .btn{grid-column:1/-1;justify-content:center}
+  .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;padding:6px;border-radius:18px;
+    background:#0e0e0eee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 36px -12px #000a;transform:translateY(140%);transition:transform .45s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border-radius:13px;color:var(--paper);font-weight:700;font-size:.85rem}
+  .mbar a.p{background:var(--lime);color:var(--ink)}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){
+  .soc{padding:10px 13px;font-size:.86rem}
+  .lk{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-spotify" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></symbol>
+  <symbol id="i-bandcamp" viewBox="0 0 24 24"><path fill="currentColor" d="M0 18.75l7.44-13.5H24l-7.44 13.5z"/></symbol>
+  <symbol id="i-soundcloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 14v3M4.2 11.5v5.5M6.9 10v7M9.6 8.5v8.5"/></g><path fill="currentColor" d="M12 7.6a5.6 5.6 0 0 1 8.9 4 3.1 3.1 0 0 1-.3 6.2H12z"/></symbol>
+  <symbol id="i-beatport" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="14.6" r="5.6"/><path d="M12 9V2.6"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/></g></symbol>
+</defs></svg>
+
+<a class="ticker mono" href="#latest" aria-label="Latest release: Set Free by Reagan Mian"><div class="run" id="tick"></div></a>
+
+<header>
+  <a class="brand wide" href="#top"><img src="img/avatar.jpg" alt="">BEAST RIVER</a>
+  <nav class="mono"><a href="#latest">Latest</a><a href="#catalog">Catalog</a><a href="#wax">Vinyl</a><a href="#artists">Artists</a></nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <span class="mono" style="color:var(--mute)">Brooklyn, New York · Deep House</span>
+      <h1 style="margin-top:14px"><span class="w"><span>Beast</span></span><span class="w"><span>River</span></span><span class="w"><span>Records</span></span></h1>
+      <p class="lede"><b>Deep house</b> record label based in Brooklyn, New York. Twelve releases deep, two of them on wax.</p>
+      <div class="socials" id="soc1"></div>
+    </div>
+    <div class="deck" aria-hidden="true">
+      <div class="platter"></div>
+      <div class="vinyl"><div class="lbl"></div></div>
+      <div class="sheen"></div>
+      <svg class="tonearm" viewBox="0 0 100 150"><g fill="none" stroke="#bdbbb3" stroke-linecap="round"><circle cx="85" cy="15" r="11" fill="#cfcdc5" stroke="#9b998f" stroke-width="2"/><path d="M85 15 L80 95 L58 128" stroke-width="5"/></g><rect x="48" y="122" width="18" height="12" rx="2" transform="rotate(35 57 128)" fill="#e7e5dd" stroke="#9b998f"/></svg>
+    </div>
+  </div>
+
+  <svg class="river" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+    <path class="r1" d="M0 16 Q50 6 100 16 T200 16 T300 16 T400 16 T500 16 T600 16 T700 16 T800 16 T900 16 T1000 16 T1100 16 T1200 16 T1300 16 T1400 16"/>
+    <path class="r2" d="M0 30 Q50 20 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 T900 30 T1000 30 T1100 30 T1200 30 T1300 30 T1400 30"/>
+    <path class="r3" d="M0 44 Q50 34 100 44 T200 44 T300 44 T400 44 T500 44 T600 44 T700 44 T800 44 T900 44 T1000 44 T1100 44 T1200 44 T1300 44 T1400 44"/>
+  </svg>
+
+  <section id="latest">
+    <div class="sh"><h2>Out <i>Now</i></h2><span class="mono">BEASTR012</span></div>
+    <div class="latest reveal" id="latestEl"></div>
+  </section>
+
+  <section id="catalog" style="padding-top:0">
+    <div class="sh"><h2>The <i>Catalog</i></h2><span class="mono" id="catCount"></span></div>
+    <div class="cat" id="cat"></div>
+  </section>
+
+  <section id="wax" style="padding-top:0">
+    <div class="sh"><h2>On <i>Wax</i></h2><span class="mono">12" Vinyl</span></div>
+    <div class="wax reveal" id="waxEl"></div>
+  </section>
+
+  <section id="playlist" style="padding-top:0">
+    <div class="pl reveal">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div><h3>The Beast River Playlist</h3><p>Stream the label sound on Spotify.</p></div>
+      <button class="btn" id="plBtn"><svg class="i"><use href="#i-play"/></svg> Play here</button>
+    </div>
+    <div id="plEmbed"></div>
+  </section>
+
+  <section id="artists" style="padding-top:0">
+    <div class="sh"><h2>The <i>Family</i></h2><span class="mono">Artists &amp; remixers</span></div>
+    <div class="roster reveal" id="roster"></div>
+    <div class="legend mono"><span>Artist</span><span class="o">Remixer</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="fw">
+    <div class="fbig"><img src="img/avatar.jpg" alt="Beast River Records logo"><h2>Brooklyn<br>Deep House</h2></div>
+    <div class="socials" id="soc2" style="margin-top:34px"></div>
+    <div class="fbot mono"><span>© Beast River Records · Brooklyn, NY</span><a href="../bruno/">Bruno Bar ↗</a></div>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick links">
+  <a href="https://beastriverrecords.bandcamp.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-bandcamp"/></svg>Shop</a>
+  <a href="https://open.spotify.com/playlist/5heqPIdDOnk6ya7zAcFWXR" target="_blank" rel="noopener"><svg class="i"><use href="#i-spotify"/></svg>Listen</a>
+  <a href="#latest" class="p"><svg class="i"><use href="#i-disc"/></svg>New release</a>
+</nav>
+
+<script>
+const SOCIALS = [
+  {n:"Bandcamp", i:"bandcamp", u:"https://beastriverrecords.bandcamp.com", p:1},
+  {n:"Spotify", i:"spotify", u:"https://open.spotify.com/playlist/5heqPIdDOnk6ya7zAcFWXR"},
+  {n:"Beatport", i:"beatport", u:"https://www.beatport.com/label/beast-river-records/116784"},
+  {n:"SoundCloud", i:"soundcloud", u:"https://soundcloud.com/beastriverrecords"},
+  {n:"Instagram", i:"insta", u:"https://instagram.com/beastriverrecords"},
+];
+const ICON={vinyl:"disc",smart:"play",spotify:"spotify",bandcamp:"bandcamp",beatport:"beatport",soundcloud:"soundcloud"};
+const NAME={vinyl:"Vinyl",smart:"All platforms",spotify:"Spotify",bandcamp:"Bandcamp",beatport:"Beatport",soundcloud:"SoundCloud"};
+const VERB={vinyl:"Buy",smart:"Stream / Buy",spotify:"Stream",bandcamp:"Buy",beatport:"Buy",soundcloud:"Listen"};
+
+const CAT = [
+  {n:12, id:"setfree", a:"Reagan Mian", t:"Set Free", y:2026,
+   d:"Belgian producer Reagan Mian's four-track debut on the label. Deep chords, killer stabs, and a real feel for what makes house music move.",
+   tr:["Altered Love","Consistency","Set Free","The Rhythm"],
+   l:{smart:"https://go.protonradio.com/r/rlnjH6-5a10ek", bandcamp:"https://reaganmian.bandcamp.com/album/set-free"}},
+  {n:11, id:"movin", a:"Bruno Bar", t:"Movin'", y:2025, vinyl:1,
+   d:"An almost-peak-time New York house workout with Marie Berson's whispered vocal, plus Tour-Maubourg's dubbed-out Balearic mix.",
+   tr:["Movin' (feat. Marie Berson)","Movin' (Tour-Maubourg's Dubbed Out Balearic Mix)","Feel The Dub","U Can Dance 2 Jazz"],
+   l:{vinyl:"https://brunobar.bandcamp.com/album/movin", smart:"https://go.protonradio.com/r/rl7Snpr1gZCmk"}},
+  {n:10, id:"fantasy", a:"Aircrax", t:"Fantasy",
+   tr:["Juno Jazzin","707 Baby","707 Baby (DJ Merci Remix)"],
+   l:{smart:"https://go.protonradio.com/r/rlpLhcu9cFOi0", bandcamp:"https://beastriverrecords.bandcamp.com/album/fantasy"}},
+  {n:9, id:"yaheard", a:"Bruno Bar", t:"Ya Heard", y:2025,
+   d:"Two stripped-down cuts. Fender Rhodes chords meet a classic acid bassline.",
+   tr:["Too Many Records","At Any Cost"],
+   l:{smart:"https://go.protonradio.com/r/rlTuq4qmTlYdI", bandcamp:"https://brunobar.bandcamp.com/album/ya-heard"}},
+  {n:8, id:"sunyata", a:"Joshua Tree", t:"Sunyata",
+   tr:["Soul Essence","Sunyata","Sunyata (Bruno Bar Remix)"],
+   l:{smart:"https://go.protonrad.io/rldtbhP-rZmbE", bandcamp:"https://beastriverrecords.bandcamp.com/album/sunyata"}},
+  {n:7, id:"deepwaters", a:"Various Artists", t:"Deep Waters Vol. 1",
+   d:"The first label compilation, with Imgadsden, Bruno Bar, Alot, Rawdio and Unique Reason.",
+   sp:"album/7f7KrMKkj0G5AYUVz2kDeN",
+   l:{spotify:"https://open.spotify.com/album/7f7KrMKkj0G5AYUVz2kDeN", bandcamp:"https://beastriverrecords.bandcamp.com/album/deep-waters-vol-1", beatport:"https://www.beatport.com/release/deep-waters/4703900"}},
+  {n:6, id:"tool", a:"Bruno Bar", t:"The Tool", y:2024, vinyl:1,
+   d:"The label's first vinyl, with remixes by house legends Glenn Underground and Byron The Aquarius.",
+   tr:["Groove On","The Tool","The Tool (Glenn Underground Remix)","The Tool (Byron The Aquarius Remix)"],
+   l:{vinyl:"https://brunobar.bandcamp.com/album/the-tool"}},
+  {n:5, id:"souldeep", a:"Barry Sound", t:"Soul Deep",
+   tr:["Goodbye","Soul Deep","Soul Deep (Bruno Bar Remix)"],
+   l:{bandcamp:"https://beastriverrecords.bandcamp.com/album/soul-deep", beatport:"https://www.beatport.com/track/soul-deep/18696028"}},
+  {n:4, id:"goodtimes", a:"Bruno Bar", t:"Good Times", y:2024,
+   d:"Jazzy deep house with a remix from jazz-house prodigy Crackazat.",
+   tr:["What Is Jazz","Let's Have a Good Time","Let's Have a Good Time (Crackazat Remix)"], sp:"album/6uEUhRaZ1TLaZEj4BuRBp5",
+   l:{spotify:"https://open.spotify.com/album/6uEUhRaZ1TLaZEj4BuRBp5", bandcamp:"https://brunobar.bandcamp.com/album/good-times", beatport:"https://www.beatport.com/release/good-times/4390962", soundcloud:"https://soundcloud.com/beast-river-records/sets/beastr004-premieres-bruno-bar"}},
+  {n:3, id:"cabron", a:"Rosbern", t:"Cabron", y:2023,
+   d:"The label debut from Mexican artist Rosbern: 90s nostalgia with a modern edge.",
+   tr:["Get Off My Face","Cabron","Cabron (Bruno Bar Remix)"], sp:"album/4bSrZott4Oh9XC3FrkssV9",
+   l:{spotify:"https://open.spotify.com/album/4bSrZott4Oh9XC3FrkssV9", bandcamp:"https://rosbern.bandcamp.com/album/cabron", beatport:"https://www.beatport.com/release/cabron/4372029"}},
+  {n:2, id:"beastraver", a:"Bruno Bar", t:"The Beast Raver", y:2023,
+   d:"Rawer than the classic deep house you'd expect from Bruno Bar.",
+   tr:["Blessed","909 Rave"], sp:"album/02sgnN4z30XARiSHWMpdkP",
+   l:{spotify:"https://open.spotify.com/album/02sgnN4z30XARiSHWMpdkP", bandcamp:"https://brunobar.bandcamp.com/album/the-beast-raver", beatport:"https://www.beatport.com/release/the-beast-raver/4333200"}},
+  {n:1, id:"deeplystabbed", a:"Bruno Bar", t:"Deeply Stabbed",
+   d:"Where it all started.",
+   tr:["Backstabber","Deeper","Backstabber (Felipe Gordon Deep Funk Remix)"], sp:"album/5jIf1y6X8i4IG3yEAfGSah",
+   l:{spotify:"https://open.spotify.com/album/5jIf1y6X8i4IG3yEAfGSah", bandcamp:"https://brunobar.bandcamp.com", beatport:"https://www.beatport.com/release/deeply-stabbed/4298800"}},
+];
+const ARTISTS = [["Bruno Bar","../bruno/"],["Reagan Mian"],["Aircrax"],["Joshua Tree"],["Barry Sound"],["Rosbern"],["Imgadsden"],["Alot"],["Rawdio"],["Unique Reason"]];
+const REMIXERS = ["Glenn Underground","Byron The Aquarius","Crackazat","Tour-Maubourg","Felipe Gordon","DJ Merci"];
+
+const $ = s => document.querySelector(s);
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const X = 'target="_blank" rel="noopener"';
+const cn = n => "BEASTR" + String(n).padStart(3,"0");
+const links = r => ["vinyl","smart","spotify","bandcamp","beatport","soundcloud"].filter(k => r.l[k]).map(k => `<a href="${r.l[k]}" ${X}>${ico(ICON[k])}${NAME[k]}<small>${VERB[k]}</small></a>`).join("");
+
+const socHTML = SOCIALS.map(s => `<a class="soc${s.p?' p':''}" href="${s.u}" ${X}>${ico(s.i)}${s.n}</a>`).join("");
+$("#soc1").innerHTML = socHTML; $("#soc2").innerHTML = socHTML;
+
+// ticker
+const L = CAT[0];
+const tk = `<span><b>OUT NOW</b> — ${esc(L.a)} “${esc(L.t)}” — ${cn(L.n)}</span><span>✦</span><span>NEW 12" VINYL — BRUNO BAR “MOVIN'”</span><span>✦</span>`;
+$("#tick").innerHTML = tk.repeat(4);
+
+// latest
+$("#latestEl").innerHTML = `
+  <div class="cover"><div class="disc"></div><img src="img/${L.id}.jpg" alt="${esc(L.t)} cover"></div>
+  <div>
+    <span class="pill mono">● New · ${cn(L.n)}</span>
+    <h3>${esc(L.t)}</h3>
+    <div class="by">${esc(L.a)}</div>
+    <p>${esc(L.d)}</p>
+    <ol class="tl">${L.tr.map((t,i)=>`<li><span>${String.fromCharCode(65 + Math.floor(i/2))}${i%2+1}</span>${esc(t)}</li>`).join("")}</ol>
+    <div class="btns"><a class="btn" href="${L.l.smart}" ${X}>${ico("play")} Stream / Buy</a><a class="btn o" href="${L.l.bandcamp}" ${X}>${ico("bandcamp")} Bandcamp</a></div>
+  </div>`;
+
+// catalog
+$("#catCount").textContent = CAT.length + " releases";
+$("#cat").innerHTML = CAT.map((r,i) => `
+  <details class="row" data-i="${i}">
+    <summary>
+      <span class="no">${cn(r.n)}</span>
+      <img class="th" loading="lazy" src="img/${r.id}.jpg" alt="">
+      <span class="tt"><b>${esc(r.t)}</b><small data-cat="${String(r.n).padStart(3,"0")}">${esc(r.a)}${r.y ? " · " + r.y : ""}</small></span>
+      <span class="tags">${r.vinyl ? '<span class="tag v">12" Vinyl</span>' : ""}${i===0 ? '<span class="tag">New</span>' : ""}<span class="chev">${ico("plus")}</span></span>
+    </summary>
+    <div class="body">
+      <img class="big" loading="lazy" src="img/${r.id}.jpg" alt="${esc(r.a)} — ${esc(r.t)} cover">
+      <div>
+        <span class="mono" style="color:var(--violet)">${cn(r.n)}${r.vinyl ? ' · 12" vinyl' : ""}</span>
+        ${r.d ? `<p style="margin-top:10px">${esc(r.d)}</p>` : ""}
+        ${r.tr ? `<ol class="tl">${r.tr.map((t,j)=>`<li><span>${String(j+1).padStart(2,"0")}</span>${esc(t)}</li>`).join("")}</ol>` : ""}
+        <div class="lk">${links(r)}</div>
+        ${r.sp ? `<div class="prev"><button data-sp="${r.sp}">${ico("play")} Preview</button></div>` : ""}
+      </div>
+    </div>
+  </details>`).join("");
+$("#cat").addEventListener("click", e => {
+  const b = e.target.closest("button[data-sp]"); if(!b) return;
+  b.parentElement.innerHTML = `<iframe src="https://open.spotify.com/embed/${b.dataset.sp}?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>`;
+});
+
+// on wax
+$("#waxEl").innerHTML = CAT.filter(r => r.vinyl).map(r => `
+  <a class="wx" href="${r.l.vinyl}" ${X}>
+    <div class="dk"><i style="background-image:url(img/${r.id}.jpg)"></i></div>
+    <img class="sl" loading="lazy" src="img/${r.id}.jpg" alt="${esc(r.t)} vinyl">
+    <div class="meta"><div><span class="mono">${cn(r.n)} · ${esc(r.a)}</span><h4>${esc(r.t)}</h4></div><span class="go">${ico("arrow")}</span></div>
+  </a>`).join("");
+
+// playlist
+$("#plBtn").onclick = () => { $("#plEmbed").innerHTML = `<iframe src="https://open.spotify.com/embed/playlist/5heqPIdDOnk6ya7zAcFWXR?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Beast River Records playlist"></iframe>`; $("#plBtn").remove(); };
+
+// roster
+const sep = '<span class="sep" aria-hidden="true">/</span>';
+$("#roster").innerHTML = [
+  ...ARTISTS.map(([n,u]) => u ? `<a href="${u}">${esc(n)}</a>` : `<span>${esc(n)}</span>`),
+  ...REMIXERS.map(n => `<span class="rmx">${esc(n)}</span>`)
+].join(sep);
+
+// reveals + quick bar
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.2});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+new IntersectionObserver(([e]) => $("#mbar").classList.toggle("show", !e.isIntersecting)).observe($(".hero"));
+</script>
+</body>
+</html>
