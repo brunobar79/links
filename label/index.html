@@ -69,18 +69,17 @@ h1 .w:nth-child(3) span{animation-delay:.2s;color:transparent;-webkit-text-strok
 .soc.p:hover{background:var(--violet);border-color:var(--violet)}
 
 /* the record (logo as label) */
-.deck{position:relative;width:100%;max-width:520px;justify-self:center;aspect-ratio:1}
-.platter{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#1b1b1b 0 70%,#0b0b0b 71%);box-shadow:0 40px 70px -25px #0008}
-.vinyl{position:absolute;inset:3%;border-radius:50%;
+.deck{position:relative;width:100%;max-width:660px;justify-self:center;aspect-ratio:1032/800}
+.deck .tt{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 88%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 88%,transparent 100%)}
+.vinyl,.sheen{inset:auto;left:9.21%;top:10%;width:60.47%;aspect-ratio:1}
+.vinyl{position:absolute;border-radius:50%;box-shadow:0 6px 14px -4px #000a;
   background:repeating-radial-gradient(circle,#111 0 1.4px,#262626 1.9px,#111 2.8px);
   animation:spin 1.8s linear infinite}
 .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 31%,#0b0b0b 31.3% 33%,transparent 33.3% 64%,#0b0b0b 64.2% 64.8%,transparent 65%)}
 .vinyl .lbl{position:absolute;inset:32%;border-radius:50%;background:#fff url(img/avatar.jpg) center/104% no-repeat;box-shadow:0 0 0 2px #0b0b0b}
 .vinyl .lbl::after{content:"";position:absolute;left:50%;top:50%;width:6%;height:6%;transform:translate(-50%,-50%);border-radius:50%;background:#0b0b0b}
-.sheen{position:absolute;inset:3%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+.sheen{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
   background:conic-gradient(from 25deg,transparent 0 9%,#ffffff2e 13%,transparent 19% 55%,#ffffff1c 61%,transparent 67%)}
-.tonearm{position:absolute;right:-4%;top:-2%;width:44%;height:66%;pointer-events:none;transform-origin:85% 10%;transform:rotate(-28deg);animation:arm 1.6s .5s var(--ease) forwards}
-@keyframes arm{to{transform:rotate(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* river */
@@ -203,7 +202,7 @@ footer .socials .soc.p{background:var(--lime);color:var(--ink);border-color:var(
 @media (max-width:860px){
   header nav{display:none}
   .hero{grid-template-columns:1fr;padding-top:22px}
-  .deck{order:-1;max-width:300px;justify-self:start}
+  .deck{order:-1;max-width:none;justify-self:stretch;margin:0 -6px}
   .latest{grid-template-columns:1fr}
   .latest .cover{max-width:420px;margin-right:18%}
   .row summary{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:12px 0}
@@ -263,10 +262,9 @@ footer .socials .soc.p{background:var(--lime);color:var(--ink);border-color:var(
       <div class="socials" id="soc1"></div>
     </div>
     <div class="deck" aria-hidden="true">
-      <div class="platter"></div>
+      <img class="tt" src="img/sl1200.jpg" alt="" width="1032" height="800">
       <div class="vinyl"><div class="lbl"></div></div>
       <div class="sheen"></div>
-      <svg class="tonearm" viewBox="0 0 100 150"><g fill="none" stroke="#bdbbb3" stroke-linecap="round"><circle cx="85" cy="15" r="11" fill="#cfcdc5" stroke="#9b998f" stroke-width="2"/><path d="M85 15 L80 95 L58 128" stroke-width="5"/></g><rect x="48" y="122" width="18" height="12" rx="2" transform="rotate(35 57 128)" fill="#e7e5dd" stroke="#9b998f"/></svg>
     </div>
   </div>
 
