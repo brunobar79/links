@@ -350,7 +350,6 @@ footer{padding:clamp(80px,12vw,160px) clamp(18px,4vw,48px) 40px;border-top:1px s
   <section id="crate">
     <div class="sec-head">
       <h2>The<br><em>Crate</em></h2>
-      <div class="stats mono" id="stats"></div>
     </div>
     <div class="filters mono" id="filters" role="group" aria-label="Filter releases"></div>
     <div class="crate" id="crateGrid"></div>
@@ -507,8 +506,6 @@ $("#copyBtn").onclick = async e => { try{ await navigator.clipboard.writeText(EM
 
 // stats
 const labelSet = [...new Set(RELEASES.map(r => r.label))];
-const premCount = RELEASES.reduce((a,r) => a + (r.prem?.length || 0), 0);
-$("#stats").innerHTML = `<div><b>${RELEASES.length + 1}</b>Releases</div><div><b>${labelSet.length}</b>Labels</div><div><b>${premCount}</b>Premieres</div>`;
 
 // filters
 const FILTERS = ["All","Vinyl","EP","Single","Remix", ...labelSet];
